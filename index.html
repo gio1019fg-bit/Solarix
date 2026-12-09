@@ -1,0 +1,519 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="SOLARIX: soluciones de energía solar, instalaciones y mantenimiento.">
+<title>SOLARIX | Energía inteligente</title>
+
+<style>
+:root {
+    --fondo: #071c1a;
+    --verde: #087d69;
+    --amarillo: #f9c20a;
+    --blanco: #ffffff;
+    --gris: #b8c9c4;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f4f8f5;
+    color: #183b35;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: var(--fondo);
+    color: white;
+    padding: 18px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--amarillo);
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 17px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: var(--amarillo);
+}
+
+.hero {
+    background: linear-gradient(135deg, #071c1a, #087d69);
+    color: white;
+    padding: 90px 20px;
+    text-align: center;
+}
+
+.hero .etiqueta {
+    color: var(--amarillo);
+    letter-spacing: 3px;
+    font-size: 13px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 7vw, 58px);
+    margin: 20px 0;
+}
+
+.hero p {
+    color: var(--gris);
+    max-width: 650px;
+    margin: auto;
+    line-height: 1.8;
+}
+
+.boton {
+    display: inline-block;
+    background: var(--amarillo);
+    color: #17352d;
+    text-decoration: none;
+    border: none;
+    border-radius: 8px;
+    padding: 15px 25px;
+    margin-top: 25px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.boton:hover {
+    background: #ffda46;
+}
+
+section {
+    padding: 65px 6%;
+}
+
+.titulo {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.titulo h2 {
+    font-size: 30px;
+    color: #075e50;
+    margin-bottom: 12px;
+}
+
+.titulo p {
+    color: #687b74;
+    line-height: 1.7;
+}
+
+.tarjetas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.tarjeta {
+    background: white;
+    padding: 28px;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px #12352a12;
+    transition: transform .2s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-5px);
+}
+
+.icono {
+    font-size: 38px;
+    margin-bottom: 17px;
+}
+
+.tarjeta h3 {
+    color: #087d69;
+    margin-bottom: 12px;
+}
+
+.tarjeta p {
+    color: #687b74;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+#nosotros {
+    background: white;
+}
+
+#cotizador {
+    background: #e8f2ed;
+}
+
+.formulario {
+    background: white;
+    max-width: 550px;
+    margin: auto;
+    padding: 28px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px #12352a12;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 17px 0 8px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccd9d4;
+    border-radius: 7px;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.formulario button {
+    width: 100%;
+}
+
+#resultado {
+    display: none;
+    background: #e4f5e9;
+    padding: 17px;
+    border-radius: 8px;
+    margin-top: 20px;
+    line-height: 1.7;
+}
+
+#contacto {
+    background: var(--fondo);
+    color: white;
+    text-align: center;
+}
+
+#contacto h2 {
+    color: var(--amarillo);
+    margin-bottom: 20px;
+}
+
+#contacto p {
+    color: var(--gris);
+    line-height: 2;
+}
+
+footer {
+    background: #041310;
+    color: white;
+    text-align: center;
+    padding: 28px 15px;
+    line-height: 2;
+}
+
+footer span {
+    color: var(--amarillo);
+}
+
+@media(max-width: 600px) {
+    header {
+        justify-content: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .hero {
+        padding: 65px 18px;
+    }
+
+    section {
+        padding: 48px 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">☀ SOLAR<span>IX</span></div>
+
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#cotizador">Cotizador</a>
+        <a href="#contacto">Contacto</a>
+    </nav>
+</header>
+
+<main>
+
+<div class="hero" id="inicio">
+    <p class="etiqueta">ENERGÍA LIMPIA · FUTURO INTELIGENTE</p>
+
+    <h1>El poder del sol,<br>conectado contigo.</h1>
+
+    <p>
+        En SOLARIX desarrollamos soluciones de energía solar
+        adaptadas a las necesidades de hogares y negocios.
+        Tecnología, eficiencia y atención personalizada.
+    </p>
+
+    <a href="#cotizador" class="boton">
+        Solicitar cotización →
+    </a>
+</div>
+
+<section id="nosotros">
+    <div class="titulo">
+        <h2>¿Quiénes somos?</h2>
+        <p>
+            Somos un proyecto enfocado en ofrecer soluciones
+            integrales de energía solar en el sur de Sonora.
+            Nuestro objetivo es acercar tecnología fotovoltaica
+            a quienes buscan aprovechar la energía del sol.
+        </p>
+    </div>
+
+    <div class="tarjetas">
+        <article class="tarjeta">
+            <div class="icono">🎯</div>
+            <h3>Nuestra misión</h3>
+            <p>
+                Ofrecer soluciones solares eficientes,
+                confiables y adaptadas a cada cliente.
+            </p>
+        </article>
+
+        <article class="tarjeta">
+            <div class="icono">🌎</div>
+            <h3>Nuestra visión</h3>
+            <p>
+                Ser un referente en soluciones de energía
+                solar y contribuir a un futuro sustentable.
+            </p>
+        </article>
+
+        <article class="tarjeta">
+            <div class="icono">🤝</div>
+            <h3>Nuestros valores</h3>
+            <p>
+                Honestidad, calidad, responsabilidad,
+                innovación y compromiso con el cliente.
+            </p>
+        </article>
+    </div>
+</section>
+
+<section id="servicios">
+    <div class="titulo">
+        <h2>Nuestros servicios</h2>
+        <p>Soluciones para aprovechar mejor la energía solar.</p>
+    </div>
+
+    <div class="tarjetas">
+
+        <article class="tarjeta">
+            <div class="icono">☀️</div>
+            <h3>Diseño e ingeniería</h3>
+            <p>
+                Análisis de consumo, dimensionamiento
+                y diseño de sistemas fotovoltaicos.
+            </p>
+        </article>
+
+        <article class="tarjeta">
+            <div class="icono">🔌</div>
+            <h3>Instalación</h3>
+            <p>
+                Montaje, conexiones, protecciones
+                y puesta en operación de sistemas.
+            </p>
+        </article>
+
+        <article class="tarjeta">
+            <div class="icono">🔧</div>
+            <h3>Mantenimiento</h3>
+            <p>
+                Revisión de módulos, estructuras,
+                conexiones e inversores.
+            </p>
+        </article>
+
+        <article class="tarjeta">
+            <div class="icono">⚡</div>
+            <h3>Sistemas fotovoltaicos</h3>
+            <p>
+                Soluciones interconectadas, híbridas
+                y aisladas según cada proyecto.
+            </p>
+        </article>
+
+        <article class="tarjeta">
+            <div class="icono">📄</div>
+            <h3>Gestión ante CFE</h3>
+            <p>
+                Asesoría y acompañamiento en trámites
+                de interconexión eléctrica.
+            </p>
+        </article>
+
+        <article class="tarjeta">
+            <div class="icono">📊</div>
+            <h3>Monitoreo y diagnóstico</h3>
+            <p>
+                Evaluación de generación, detección
+                de fallas y desempeño del sistema.
+            </p>
+        </article>
+
+    </div>
+</section>
+
+<section id="cotizador">
+    <div class="titulo">
+        <h2>Solicita tu cotización</h2>
+        <p>
+            Cuéntanos sobre tu proyecto para preparar
+            una solicitud personalizada.
+        </p>
+    </div>
+
+    <form class="formulario" id="formulario">
+
+        <label for="nombre">Nombre completo</label>
+        <input id="nombre" type="text"
+        placeholder="Tu nombre" required>
+
+        <label for="propiedad">Tipo de propiedad</label>
+        <select id="propiedad" required>
+            <option value="">Selecciona una opción</option>
+            <option>Casa</option>
+            <option>Negocio</option>
+            <option>Empresa</option>
+            <option>Otro</option>
+        </select>
+
+        <label for="recibo">Pago mensual de luz (MXN)</label>
+        <input id="recibo" type="number"
+        min="0" placeholder="Ejemplo: 1500" required>
+
+        <label for="servicio">Servicio de interés</label>
+        <select id="servicio" required>
+            <option value="">Selecciona un servicio</option>
+            <option>Instalación solar</option>
+            <option>Mantenimiento</option>
+            <option>Asesoría</option>
+            <option>Información general</option>
+        </select>
+
+        <label for="mensaje">Detalles de tu proyecto</label>
+        <textarea id="mensaje"
+        placeholder="Escribe aquí tus dudas..."></textarea>
+
+        <button class="boton" type="submit">
+            Preparar solicitud
+        </button>
+
+        <div id="resultado" aria-live="polite"></div>
+
+    </form>
+</section>
+
+<section id="contacto">
+    <h2>Hablemos de energía solar</h2>
+    <p>
+        ¿Tienes un proyecto en mente?
+        Queremos conocer tus necesidades.
+    </p>
+    <p>Zona de atención: Sur de Sonora, México.</p>
+    <a href="#cotizador" class="boton">
+        Contactar
+    </a>
+</section>
+
+</main>
+
+<footer>
+    <h2>☀ SOLAR<span>IX</span></h2>
+    <p>Energía inteligente para un futuro mejor.</p>
+    <p>© 2026 SOLARIX. Proyecto web.</p>
+</footer>
+
+<script>
+const formulario = document.getElementById("formulario");
+
+formulario.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const nombre = document.getElementById("nombre").value;
+    const propiedad = document.getElementById("propiedad").value;
+    const recibo = document.getElementById("recibo").value;
+    const servicio = document.getElementById("servicio").value;
+    const mensaje = document.getElementById("mensaje").value;
+
+    const resultado = document.getElementById("resultado");
+
+    function seguro(texto) {
+        return String(texto).replace(/[&<>"']/g, function(c) {
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            }[c];
+        });
+    }
+
+    resultado.innerHTML = `
+        <h3>¡Solicitud preparada!</h3>
+        <p><b>Nombre:</b> ${seguro(nombre)}</p>
+        <p><b>Propiedad:</b> ${seguro(propiedad)}</p>
+        <p><b>Pago mensual:</b> $${seguro(recibo)} MXN</p>
+        <p><b>Servicio:</b> ${seguro(servicio)}</p>
+        <p><b>Detalles:</b> ${seguro(mensaje || "Sin comentarios")}</p>
+        <p>Esta es una vista previa.
+        La solicitud todavía no se ha enviado.</p>
+    `;
+
+    resultado.style.display = "block";
+});
+</script>
+
+</body>
+</html>
