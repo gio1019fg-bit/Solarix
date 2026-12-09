@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="SOLARIX: soluciones de energía solar, instalación, mantenimiento y soporte.">
+<meta name="description" content="SOLARIX: soluciones de energía solar, instalación y mantenimiento.">
 <title>SOLARIX | Energía Solar</title>
 
 <style>
@@ -34,7 +34,7 @@ body {
 
 header {
   background: #061512;
-  padding: 18px 7%;
+  padding: 18px 6%;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -84,6 +84,12 @@ p {
   color: var(--gris);
 }
 
+.contenido {
+  max-width: 1000px;
+  margin: auto;
+  text-align: center;
+}
+
 .hero {
   min-height: 500px;
   display: flex;
@@ -122,12 +128,6 @@ p {
 .boton:hover {
   background: white;
   transform: translateY(-3px);
-}
-
-.contenido {
-  max-width: 1000px;
-  margin: auto;
-  text-align: center;
 }
 
 .tarjetas {
@@ -197,11 +197,20 @@ form button {
   margin-top: 12px;
 }
 
-.contacto-correo {
-  font-size: 20px;
+.contacto {
+  background: linear-gradient(120deg, #087d69, #071c1a);
+}
+
+.contacto h2 {
   color: var(--amarillo);
+}
+
+.contacto-correo {
+  color: var(--amarillo);
+  font-size: 21px;
   font-weight: bold;
   overflow-wrap: anywhere;
+  margin-top: 15px;
 }
 
 footer {
@@ -244,7 +253,6 @@ footer {
     <a href="#instalacion">Instalación</a>
     <a href="#mantenimiento">Mantenimiento</a>
     <a href="#cotizacion">Cotización</a>
-    <a href="#soporte">Soporte</a>
     <a href="#contacto">Contacto</a>
   </nav>
 </header>
@@ -252,18 +260,23 @@ footer {
 <!-- INICIO -->
 <section class="hero" id="inicio">
   <h1>El poder del sol, conectado contigo.</h1>
+
   <p>
     En SOLARIX ofrecemos soluciones de energía solar
     para aprovechar la energía del sol y ayudar a
     reducir el consumo eléctrico.
   </p>
-  <a href="#cotizacion" class="boton">Solicitar cotización</a>
+
+  <a href="#cotizacion" class="boton">
+    Solicitar cotización
+  </a>
 </section>
 
 <!-- NOSOTROS -->
 <section id="nosotros">
   <div class="contenido">
     <h2>¿Quiénes somos?</h2>
+
     <p>
       SOLARIX es un proyecto enfocado en brindar
       soluciones de energía solar mediante servicios
@@ -304,27 +317,34 @@ footer {
 <section class="alterno" id="servicios">
   <div class="contenido">
     <h2>Nuestros servicios</h2>
-    <p>Conoce las soluciones que ofrece SOLARIX.</p>
+
+    <p>
+      Conoce las soluciones que SOLARIX tiene para ti.
+    </p>
 
     <div class="tarjetas">
       <div class="tarjeta">
         <h3>Diseño e ingeniería</h3>
-        <p>Planeación de sistemas solares de acuerdo con las necesidades del cliente.</p>
+        <p>
+          Planeación de sistemas solares de acuerdo
+          con las necesidades del cliente.
+        </p>
       </div>
 
       <div class="tarjeta">
-        <h3>Instalación</h3>
-        <p>Instalación y configuración de sistemas fotovoltaicos.</p>
+        <h3>Sistemas fotovoltaicos</h3>
+        <p>
+          Soluciones para aprovechar la energía solar
+          en viviendas y negocios.
+        </p>
       </div>
 
       <div class="tarjeta">
-        <h3>Mantenimiento</h3>
-        <p>Revisión y cuidado de los equipos para conservar su funcionamiento.</p>
-      </div>
-
-      <div class="tarjeta">
-        <h3>Monitoreo</h3>
-        <p>Seguimiento del rendimiento de los sistemas solares.</p>
+        <h3>Monitoreo y diagnóstico</h3>
+        <p>
+          Seguimiento del rendimiento y revisión
+          del funcionamiento de los sistemas.
+        </p>
       </div>
     </div>
   </div>
@@ -333,31 +353,40 @@ footer {
 <!-- INSTALACIÓN -->
 <section id="instalacion">
   <div class="contenido">
-    <h2>Instalación de paneles solares</h2>
+    <h2>Instalación</h2>
+
     <p>
-      Te ayudamos a conocer las opciones para instalar
-      un sistema de energía solar de acuerdo con el
-      consumo eléctrico y las características de tu propiedad.
+      Conoce nuestras opciones de instalación de
+      paneles solares para diferentes tipos de propiedades.
     </p>
 
     <div class="tarjetas">
       <div class="tarjeta">
         <h3>Residencial</h3>
-        <p>Soluciones solares para casas y viviendas.</p>
+        <p>
+          Soluciones solares para casas y viviendas.
+        </p>
       </div>
 
       <div class="tarjeta">
         <h3>Comercial</h3>
-        <p>Opciones para negocios, oficinas y establecimientos.</p>
+        <p>
+          Opciones para negocios, oficinas y establecimientos.
+        </p>
       </div>
 
       <div class="tarjeta">
         <h3>Asesoría</h3>
-        <p>Orientación sobre equipos, capacidad y necesidades de instalación.</p>
+        <p>
+          Orientación sobre equipos, capacidad
+          y necesidades de instalación.
+        </p>
       </div>
     </div>
 
-    <a href="#cotizacion" class="boton">Cotizar instalación</a>
+    <a href="#cotizacion" class="boton">
+      Cotizar instalación
+    </a>
   </div>
 </section>
 
@@ -365,6 +394,7 @@ footer {
 <section class="alterno" id="mantenimiento">
   <div class="contenido">
     <h2>Mantenimiento</h2>
+
     <p>
       El mantenimiento ayuda a conservar los paneles
       solares y sus componentes en buenas condiciones.
@@ -373,36 +403,48 @@ footer {
     <div class="tarjetas">
       <div class="tarjeta">
         <h3>Revisión general</h3>
-        <p>Inspección visual de los componentes del sistema.</p>
+        <p>
+          Inspección de los componentes del sistema solar.
+        </p>
       </div>
 
       <div class="tarjeta">
         <h3>Limpieza</h3>
-        <p>Orientación sobre limpieza y cuidado de los paneles.</p>
+        <p>
+          Cuidado y limpieza de los paneles solares.
+        </p>
       </div>
 
       <div class="tarjeta">
         <h3>Diagnóstico</h3>
-        <p>Identificación de posibles fallas o problemas de funcionamiento.</p>
+        <p>
+          Identificación de posibles fallas
+          o problemas de funcionamiento.
+        </p>
       </div>
     </div>
 
-    <a href="#cotizacion" class="boton">Solicitar mantenimiento</a>
+    <a href="#cotizacion" class="boton">
+      Solicitar mantenimiento
+    </a>
   </div>
 </section>
 
 <!-- COTIZACIÓN -->
 <section id="cotizacion">
   <div class="contenido">
-    <h2>Solicita tu cotización</h2>
+    <h2>Cotización</h2>
+
     <p>
-      Completa el siguiente formulario para indicar
+      Completa el formulario para indicarnos
       qué servicio necesitas.
     </p>
 
     <form id="formulario">
+
       <label for="nombre">Nombre completo</label>
-      <input type="text" id="nombre" required placeholder="Escribe tu nombre">
+      <input type="text" id="nombre" required
+             placeholder="Escribe tu nombre">
 
       <label for="propiedad">Tipo de propiedad</label>
       <select id="propiedad" required>
@@ -422,89 +464,56 @@ footer {
         <option>Asesoría</option>
       </select>
 
-      <label for="recibo">Consumo o monto aproximado de tu recibo</label>
-      <input type="text" id="recibo" placeholder="Ejemplo: $1,500 bimestrales">
+      <label for="recibo">
+        Consumo o monto aproximado de tu recibo
+      </label>
+      <input type="text" id="recibo"
+             placeholder="Ejemplo: $1,500 bimestrales">
 
       <label for="mensaje">Información adicional</label>
-      <textarea id="mensaje" placeholder="Cuéntanos qué necesitas..."></textarea>
+      <textarea id="mensaje"
+                placeholder="Cuéntanos qué necesitas..."></textarea>
 
-      <button type="submit" class="boton">Enviar solicitud por correo</button>
+      <button type="submit" class="boton">
+        Enviar solicitud
+      </button>
 
       <p class="aviso">
-        Al enviar, se abrirá tu aplicación de correo con la
-        información preparada para que puedas revisarla y enviarla.
+        Se abrirá tu aplicación de correo con la
+        información preparada para que puedas revisarla
+        y enviarla.
       </p>
+
     </form>
   </div>
 </section>
 
-<!-- SOPORTE -->
-<section class="alterno" id="soporte">
+<!-- CONTACTO GENERAL -->
+<section class="contacto" id="contacto">
   <div class="contenido">
-    <h2>Centro de soporte</h2>
+    <h2>¿Necesitas ayuda?</h2>
+
     <p>
-      Estamos para orientarte con dudas relacionadas
-      con instalaciones, mantenimiento y funcionamiento
-      de sistemas solares.
+      Si tienes alguna duda, necesitas información
+      o quieres ayuda con nuestros servicios,
+      comunícate con nosotros a través de este correo:
     </p>
 
-    <div class="tarjetas">
-      <div class="tarjeta">
-        <h3>Ayuda técnica</h3>
-        <p>Orientación sobre dudas y funcionamiento de tu sistema solar.</p>
-      </div>
-
-      <div class="tarjeta">
-        <h3>Reportar una falla</h3>
-        <p>Comunícate con nosotros para informar algún problema.</p>
-      </div>
-
-      <div class="tarjeta">
-        <h3>Solicitar mantenimiento</h3>
-        <p>Pregunta por revisiones y servicios de mantenimiento.</p>
-      </div>
-    </div>
+    <p class="contacto-correo">
+      gf301621@gmail.com
+    </p>
 
     <a class="boton"
-       href="mailto:gf301621@gmail.com?subject=Soporte%20SOLARIX">
-       Contactar soporte
+       href="mailto:gf301621@gmail.com?subject=Contacto%20SOLARIX">
+       Enviar correo
     </a>
   </div>
 </section>
 
-<!-- CONTACTO -->
-<section id="contacto">
-  <div class="contenido">
-    <h2>Contacto</h2>
-    <p>
-      ¿Tienes alguna pregunta o quieres conocer más
-      sobre nuestros servicios? Escríbenos.
-    </p>
-
-    <div class="tarjetas">
-      <div class="tarjeta">
-        <h3>Correo de contacto</h3>
-        <p class="contacto-correo">gf301621@gmail.com</p>
-        <a class="boton" href="mailto:gf301621@gmail.com">
-          Enviar correo
-        </a>
-      </div>
-
-      <div class="tarjeta">
-        <h3>Ubicación</h3>
-        <p>Sur de Sonora, México.</p>
-      </div>
-
-      <div class="tarjeta">
-        <h3>Atención</h3>
-        <p>Instalación, mantenimiento, cotizaciones y soporte.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <footer>
-  <p>© 2026 SOLARIX | Energía solar para un futuro mejor.</p>
+  <p>
+    © 2026 SOLARIX | Energía solar para un futuro mejor.
+  </p>
 </footer>
 
 <script>
@@ -537,41 +546,3 @@ document.getElementById("formulario").addEventListener("submit", function(e) {
 
 </body>
 </html>
-<!-- SOPORTE -->
-<section class="alterno" id="soporte">
-  <div class="contenido">
-    <h2>Soporte técnico</h2>
-    <p>
-      ¿Tienes problemas con tu sistema solar?
-      Escríbenos para recibir orientación y ayuda.
-    </p>
-
-    <div class="tarjeta">
-      <h3>Correo de soporte</h3>
-      <p class="contacto-correo">gf301621@gmail.com</p>
-      <a class="boton"
-         href="mailto:gf301621@gmail.com?subject=Soporte%20SOLARIX">
-         Contactar soporte
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- COMUNICACIÓN -->
-<section id="contacto">
-  <div class="contenido">
-    <h2>Comunicación</h2>
-    <p>
-      Para información general, dudas o preguntas
-      sobre nuestros servicios, puedes comunicarte con nosotros.
-    </p>
-
-    <div class="tarjeta">
-      <h3>Correo de comunicación</h3>
-      <p class="contacto-correo">gf301621@gmail.com</p>
-      <a class="boton" href="mailto:gf301621@gmail.com?subject=Contacto%20SOLARIX">
-        Enviar mensaje
-      </a>
-    </div>
-  </div>
-</section>
