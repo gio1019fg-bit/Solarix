@@ -4,559 +4,814 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071c1a">
 <meta name="description" content="SOLARIX: instalación, mantenimiento y soluciones de energía solar.">
-<meta name="theme-color" content="#103126">
 <title>SOLARIX | Energía Solar</title>
 
 <style>
+/* ==============================
+   1. VARIABLES Y CONFIGURACIÓN
+================================= */
+
 :root {
-  --verde-oscuro:#103d2b;
-  --verde-fondo:#071e19;
-  --verde:#20a464;
-  --verde-claro:#60dda0;
-  --fondo:#edf7f0;
-  --gris:#718078;
-  --blanco:#fff;
+  --primary: #13a66b;
+  --primary-dark: #087b4c;
+  --bg: #e3f2e9;
+  --surface: #ffffff;
+  --surface-2: #f0f7f3;
+  --text: #123d2e;
+  --muted: #71847a;
+  --border: rgba(0,0,0,.10);
+  --header: #071c1a;
+  --danger: #dc3838;
+  --success: #159b62;
+  --shadow: 0 10px 30px rgba(0,0,0,.08);
+}
+
+body.dark {
+  --bg: #071c1a;
+  --surface: #102824;
+  --surface-2: #18352f;
+  --text: #f2fff9;
+  --muted: #a9c3b7;
+  --border: rgba(255,255,255,.10);
+  --header: #061713;
+  --shadow: 0 10px 30px rgba(0,0,0,.22);
 }
 
 * {
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-  scroll-behavior:smooth;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  font-family:Arial,Helvetica,sans-serif;
-  background:var(--fondo);
-  color:var(--verde-oscuro);
-  line-height:1.7;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  min-height: 100vh;
+  transition: background .25s, color .25s;
 }
 
-button,input,select,textarea {
-  font:inherit;
+button, input, select, textarea {
+  font: inherit;
 }
 
-section {
-  padding:80px 7%;
-  scroll-margin-top:85px;
+button {
+  cursor: pointer;
 }
 
-.contenedor {
-  max-width:1150px;
-  margin:auto;
+img {
+  max-width: 100%;
+  display: block;
 }
 
-.etiqueta {
-  color:var(--verde);
-  font-size:13px;
-  font-weight:bold;
-  letter-spacing:3px;
-  text-transform:uppercase;
+a {
+  color: inherit;
+  text-decoration: none;
 }
 
-.titulo {
-  font-size:36px;
-  margin:12px 0 20px;
-  color:var(--verde-oscuro);
+/* ==============================
+   2. ENCABEZADO
+================================= */
+
+.topbar {
+  height: 85px;
+  padding: 0 5%;
+  background: var(--header);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 5px 20px rgba(0,0,0,.15);
 }
 
-.descripcion {
-  color:var(--gris);
-  max-width:750px;
-  margin:auto;
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: white;
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: 1px;
 }
 
-.centrado { text-align:center; }
-
-/* ENCABEZADO */
-
-header {
-  background:#103126;
-  padding:16px 6%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  position:sticky;
-  top:0;
-  z-index:1000;
+.brand-icon {
+  color: #39d99b;
+  font-size: 36px;
 }
 
-.logo {
-  color:white;
-  text-decoration:none;
-  font-size:29px;
-  font-weight:900;
+.menu-button {
+  width: 55px;
+  height: 55px;
+  border: 1px solid rgba(255,255,255,.35);
+  background: transparent;
+  color: white;
+  border-radius: 13px;
+  font-size: 29px;
+  transition: .2s;
 }
 
-.logo span { color:var(--verde-claro); }
-
-.menu-btn {
-  display:none;
-  background:none;
-  border:0;
-  color:white;
-  font-size:34px;
-  cursor:pointer;
+.menu-button:hover {
+  background: var(--primary);
+  border-color: var(--primary);
 }
 
-nav {
-  display:flex;
-  align-items:center;
-  gap:15px;
+/* ==============================
+   3. MENÚ LATERAL
+================================= */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.60);
+  z-index: 80;
+  opacity: 0;
+  visibility: hidden;
+  transition: .25s;
 }
 
-nav a {
-  color:white;
-  text-decoration:none;
-  font-size:13px;
-  font-weight:bold;
-  transition:.3s;
+.overlay.active {
+  opacity: 1;
+  visibility: visible;
 }
 
-nav a:hover { color:var(--verde-claro); }
-
-/* BOTONES */
-
-.boton {
-  display:inline-block;
-  padding:14px 25px;
-  background:var(--verde);
-  color:white;
-  border:0;
-  border-radius:10px;
-  font-size:16px;
-  font-weight:bold;
-  text-decoration:none;
-  cursor:pointer;
-  transition:.3s;
-  margin-top:20px;
-  text-align:center;
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: -320px;
+  width: min(310px, 86vw);
+  height: 100vh;
+  height: 100dvh;
+  background: var(--surface);
+  z-index: 90;
+  padding: 23px 17px;
+  transition: left .28s ease;
+  overflow-y: auto;
+  box-shadow: var(--shadow);
 }
 
-.boton:hover {
-  background:var(--verde-oscuro);
-  transform:translateY(-2px);
+.sidebar.active {
+  left: 0;
 }
 
-.boton-secundario {
-  background:transparent;
-  border:2px solid white;
-  color:white;
-  margin-left:10px;
+.sidebar-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 27px;
 }
 
-.boton-secundario:hover {
-  background:white;
-  color:var(--verde-oscuro);
+.sidebar .brand {
+  color: var(--text);
+  font-size: 23px;
 }
 
-/* INICIO */
+.sidebar .brand-icon {
+  font-size: 28px;
+}
 
-.hero {
-  min-height:690px;
-  display:flex;
-  align-items:center;
-  color:white;
+.close-menu {
+  width: 38px;
+  height: 38px;
+  border: 0;
+  background: var(--surface-2);
+  color: var(--text);
+  border-radius: 10px;
+  font-size: 23px;
+}
+
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  padding: 14px 13px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  font-size: 15px;
+  transition: .2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background: var(--primary);
+  color: white;
+}
+
+.nav-icon {
+  width: 27px;
+  font-size: 20px;
+  text-align: center;
+}
+
+.sidebar-footer {
+  margin-top: 28px;
+  padding: 15px;
+  background: var(--surface-2);
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* ==============================
+   4. ESTRUCTURA GENERAL
+================================= */
+
+main {
+  width: 100%;
+  max-width: 1150px;
+  margin: auto;
+  padding: 30px 20px 65px;
+}
+
+.page {
+  display: none;
+  width: 100%;
+  animation: appear .25s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-header {
+  margin: 12px 0 27px;
+}
+
+.page-header h1 {
+  font-size: clamp(29px, 5vw, 42px);
+  line-height: 1.2;
+  margin: 10px 0;
+}
+
+.page-header p {
+  color: var(--muted);
+}
+
+.tag {
+  display: inline-block;
+  background: color-mix(in srgb, var(--primary) 15%, transparent);
+  color: var(--primary);
+  border: 1px solid var(--primary);
+  padding: 6px 13px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: .7px;
+}
+
+/* ==============================
+   5. INICIO
+================================= */
+
+.home-hero {
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  padding: 45px;
+  border-radius: 23px;
+  overflow: hidden;
+  position: relative;
   background:
-    linear-gradient(90deg,rgba(3,31,23,.94),rgba(3,31,23,.65),rgba(3,31,23,.18)),
-    url("https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1800&q=85")
-    center/cover no-repeat;
+    linear-gradient(90deg, rgba(2,24,18,.94), rgba(2,24,18,.52)),
+    url("https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1600&q=85")
+    center/cover;
 }
 
-.hero-contenido { max-width:850px; }
-
-.hero .etiqueta { color:var(--verde-claro); }
-
-.hero h1 {
-  font-size:clamp(42px,7vw,76px);
-  line-height:1.1;
-  margin:25px 0;
-  font-weight:900;
+.home-content {
+  max-width: 650px;
 }
 
-.hero h1 span { color:#43d58d; }
-
-.hero p {
-  font-size:19px;
-  color:#e0eee7;
-  max-width:700px;
+.home-hero h1 {
+  color: white;
+  font-size: clamp(39px, 7vw, 65px);
+  line-height: 1.08;
+  margin: 20px 0;
 }
 
-/* TARJETAS */
-
-.tarjetas {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
-  gap:25px;
-  margin-top:40px;
+.home-hero h1 span {
+  color: #39d99b;
 }
 
-.tarjeta {
-  background:white;
-  padding:25px;
-  border-radius:17px;
-  border:1px solid #dcebe1;
-  box-shadow:0 8px 25px rgba(16,61,43,.07);
-  transition:.3s;
-  text-align:left;
+.home-hero p {
+  color: #e0eee7;
+  font-size: 17px;
+  max-width: 540px;
+  margin-bottom: 28px;
 }
 
-.tarjeta:hover {
-  transform:translateY(-5px);
-  box-shadow:0 12px 30px rgba(16,61,43,.13);
+.home-note {
+  margin-top: 22px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
 }
 
-.tarjeta h3 {
-  color:var(--verde-oscuro);
-  margin-bottom:10px;
-  font-size:21px;
+/* ==============================
+   6. BOTONES
+================================= */
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
-.tarjeta p {
-  color:var(--gris);
-  font-size:15px;
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 20px;
+  border: 0;
+  border-radius: 11px;
+  background: var(--primary);
+  color: white;
+  font-weight: bold;
+  transition: .2s;
 }
 
-.icono {
-  font-size:38px;
-  margin-bottom:12px;
+.btn:hover {
+  filter: brightness(1.10);
+  transform: translateY(-2px);
 }
 
-.imagen-seccion,.producto-imagen {
-  width:100%;
-  object-fit:cover;
-  border-radius:13px;
-  margin-bottom:15px;
-  display:block;
-  background:#e2f1e7;
+.btn.secondary {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
 }
 
-.imagen-seccion { height:230px; }
-.producto-imagen { height:200px; }
-
-#nosotros { text-align:center; }
-.alterno { background:#e2f1e7; }
-#instalacion,#productos { background:white; }
-#mantenimiento,#soporte { background:#e2f1e7; }
-#cotizacion { text-align:center; }
-
-/* FORMULARIOS */
-
-.formulario-contenedor {
-  background:white;
-  max-width:750px;
-  margin:40px auto 0;
-  padding:35px;
-  border-radius:22px;
-  box-shadow:0 12px 40px rgba(16,61,43,.08);
-  text-align:left;
+.btn.danger {
+  background: var(--danger);
 }
 
-.formulario-contenedor h3 {
-  text-align:center;
-  font-size:24px;
+.btn.small {
+  padding: 8px 12px;
+  font-size: 12px;
 }
 
-label {
-  display:block;
-  margin:20px 0 8px;
-  font-weight:bold;
-  color:var(--verde-oscuro);
+.btn:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+  transform: none;
 }
 
-input,select,textarea {
-  width:100%;
-  padding:15px;
-  border:1px solid #d5e6da;
-  background:#f7faf8;
-  border-radius:10px;
-  font-size:16px;
-  color:var(--verde-oscuro);
-  outline:none;
+/* ==============================
+   7. TARJETAS Y CONTENIDO
+================================= */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
 }
 
-input:focus,select:focus,textarea:focus {
-  border-color:var(--verde);
-  box-shadow:0 0 0 3px rgba(32,164,100,.12);
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  padding: 22px;
+  box-shadow: var(--shadow);
 }
 
-textarea {
-  min-height:120px;
-  resize:vertical;
+.card h3 {
+  margin-bottom: 9px;
+  font-size: 19px;
 }
 
-.formulario-contenedor .boton {
-  width:100%;
-  margin-top:25px;
+.card p {
+  color: var(--muted);
+  font-size: 14px;
 }
 
-.aviso {
-  font-size:13px;
-  color:var(--gris);
-  margin-top:13px;
-  text-align:center;
+.card-icon {
+  font-size: 35px;
+  margin-bottom: 12px;
 }
 
-input:invalid:not(:placeholder-shown) { border-color:#dc6565; }
-input:valid:not(:placeholder-shown) { border-color:var(--verde); }
-
-/* SOPORTE */
-
-.soporte-caja {
-  max-width:800px;
-  margin:35px auto 0;
-  padding:45px 25px;
-  background:white;
-  border-radius:20px;
-  box-shadow:0 10px 35px rgba(16,61,43,.08);
+.feature-image {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 15px;
 }
 
-.beta-etiqueta {
-  display:inline-block;
-  padding:7px 17px;
-  border-radius:30px;
-  background:#fff2d2;
-  color:#916700;
-  font-weight:bold;
-  font-size:12px;
-  margin-bottom:18px;
+.section-heading {
+  margin: 30px 0 18px;
 }
 
-.soporte-caja h3 {
-  font-size:27px;
-  margin-bottom:15px;
+.section-heading h2 {
+  font-size: 25px;
 }
 
-.soporte-caja p { color:var(--gris); }
-
-/* CONTACTO */
-
-#contacto {
-  background:linear-gradient(120deg,#103d2b,#071e19);
-  text-align:center;
-  color:white;
+.section-heading p {
+  color: var(--muted);
+  font-size: 14px;
 }
 
-#contacto .titulo { color:white; }
-#contacto p { color:#d4e5dc; }
-
-.contacto-correo {
-  color:var(--verde-claro)!important;
-  font-size:22px;
-  font-weight:bold;
-  margin-top:20px;
-  overflow-wrap:anywhere;
+.info-banner {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  padding: 23px;
+  border-radius: 16px;
+  margin-top: 22px;
 }
 
-/* PIE */
-
-footer {
-  background:#04130f;
-  text-align:center;
-  padding:30px 15px;
-  color:#a8bcb1;
-  font-size:14px;
+.info-banner p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 5px;
 }
 
-/* CHAT */
+/* ==============================
+   8. FORMULARIOS
+================================= */
 
-.chat-flotante {
-  position:fixed;
-  right:22px;
-  bottom:22px;
-  z-index:2000;
+.form-card {
+  max-width: 800px;
+  background: var(--surface);
+  padding: 25px;
+  border-radius: 17px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
 }
 
-.chat-abrir {
-  border:0;
-  background:var(--verde);
-  color:white;
-  border-radius:50px;
-  padding:15px 22px;
-  font-size:15px;
-  font-weight:bold;
-  cursor:pointer;
-  box-shadow:0 6px 25px rgba(0,0,0,.25);
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 17px;
 }
 
-.chat-abrir:hover { background:var(--verde-oscuro); }
-
-.chat-ventana {
-  display:none;
-  position:absolute;
-  right:0;
-  bottom:70px;
-  width:350px;
-  max-width:calc(100vw - 30px);
-  height:490px;
-  max-height:70vh;
-  background:white;
-  border-radius:18px;
-  overflow:hidden;
-  box-shadow:0 10px 40px rgba(0,0,0,.25);
-  flex-direction:column;
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
-.chat-ventana.abierto { display:flex; }
-
-.chat-cabecera {
-  background:#103d2b;
-  color:white;
-  padding:15px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
+.field.full {
+  grid-column: 1 / -1;
 }
 
-.chat-cabecera small {
-  display:block;
-  color:#b9e8cf;
-  font-size:12px;
+.field label {
+  font-size: 13px;
+  font-weight: bold;
 }
 
-.chat-cerrar {
-  border:0;
-  background:transparent;
-  color:white;
-  font-size:25px;
-  cursor:pointer;
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 13px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  outline: none;
 }
 
-.chat-mensajes {
-  flex:1;
-  padding:15px;
-  overflow-y:auto;
-  background:#f1f7f3;
-  display:flex;
-  flex-direction:column;
-  gap:10px;
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 20%, transparent);
 }
 
-.mensaje {
-  max-width:90%;
-  padding:11px 13px;
-  border-radius:13px;
-  font-size:14px;
-  line-height:1.45;
-  overflow-wrap:anywhere;
-  white-space:pre-wrap;
+.field textarea {
+  min-height: 110px;
+  resize: vertical;
 }
 
-.mensaje.bot {
-  background:white;
-  color:#234b37;
-  align-self:flex-start;
-  border:1px solid #e0ebe3;
+.field small {
+  color: var(--muted);
+  font-size: 11px;
 }
 
-.mensaje.usuario {
-  background:#20a464;
-  color:white;
-  align-self:flex-end;
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
 }
 
-.chat-opciones {
-  display:flex;
-  flex-direction:column;
-  gap:7px;
-  margin-top:5px;
+.notice {
+  padding: 13px;
+  border-radius: 10px;
+  margin-bottom: 17px;
+  font-size: 13px;
 }
 
-.chat-opciones button {
-  padding:10px;
-  border:1px solid #20a464;
-  background:white;
-  color:#103d2b;
-  border-radius:9px;
-  cursor:pointer;
-  text-align:left;
-  font-size:13px;
+.notice.warning {
+  background: rgba(220,160,40,.13);
+  color: #c18c20;
 }
 
-.chat-opciones button:hover {
-  background:#e0f5e8;
+.notice.success {
+  background: rgba(32,199,131,.13);
+  color: var(--success);
 }
 
-.chat-entrada {
-  padding:10px;
-  display:flex;
-  gap:7px;
-  border-top:1px solid #dcebe1;
-  background:white;
+/* ==============================
+   9. SOLICITUDES
+================================= */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 13px;
+  margin-bottom: 22px;
 }
 
-.chat-entrada input {
-  padding:11px;
-  min-width:0;
-  font-size:14px;
+.stat {
+  background: var(--surface-2);
+  padding: 17px;
+  border-radius: 13px;
 }
 
-.chat-entrada button {
-  background:#20a464;
-  color:white;
-  border:0;
-  padding:0 15px;
-  border-radius:9px;
-  cursor:pointer;
-  font-weight:bold;
+.stat strong {
+  display: block;
+  color: var(--primary);
+  font-size: 26px;
 }
 
-.chat-pie {
-  font-size:10px;
-  text-align:center;
-  color:#718078;
-  padding:5px;
-  background:white;
+.stat span {
+  color: var(--muted);
+  font-size: 12px;
 }
 
-@media(max-width:850px) {
-  header { padding:15px 6%; }
+.request-list {
+  display: grid;
+  gap: 15px;
+}
 
-  .menu-btn { display:block; }
+.request-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 19px;
+}
 
-  nav {
-    display:none;
-    position:absolute;
-    top:100%;
-    left:0;
-    width:100%;
-    background:#103126;
-    flex-direction:column;
-    align-items:stretch;
-    gap:0;
-    padding:10px 0 20px;
-    box-shadow:0 10px 20px rgba(0,0,0,.2);
+.request-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.request-card h3 {
+  font-size: 17px;
+}
+
+.status {
+  display: inline-block;
+  background: rgba(32,199,131,.14);
+  color: var(--success);
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.request-date {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.request-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 15px 0;
+  font-size: 13px;
+}
+
+.request-info span {
+  color: var(--muted);
+}
+
+.request-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.empty {
+  text-align: center;
+  padding: 38px 15px;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: 15px;
+  color: var(--muted);
+}
+
+.empty-icon {
+  font-size: 42px;
+  margin-bottom: 10px;
+}
+
+/* ==============================
+   10. PERSONALIZACIÓN
+================================= */
+
+.palette {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+  gap: 13px;
+}
+
+.color-option {
+  padding: 10px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 13px;
+  color: var(--text);
+  text-align: center;
+  transition: .2s;
+}
+
+.color-option.selected {
+  border-color: var(--primary);
+}
+
+.color-swatch {
+  height: 45px;
+  border-radius: 8px;
+  margin-bottom: 7px;
+}
+
+.color-option span {
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.switch-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 16px;
+  background: var(--surface-2);
+  border-radius: 12px;
+  margin: 15px 0;
+}
+
+.switch-row input {
+  width: 21px;
+  height: 21px;
+  accent-color: var(--primary);
+}
+
+/* ==============================
+   11. PIE DE PÁGINA
+================================= */
+
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 25px 15px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.footer strong {
+  color: var(--primary);
+  font-size: 17px;
+}
+
+.footer p {
+  margin-top: 5px;
+}
+
+/* ==============================
+   12. NOTIFICACIONES
+================================= */
+
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translate(-50%, 100px);
+  background: var(--surface-2);
+  color: var(--text);
+  padding: 13px 20px;
+  border-radius: 12px;
+  z-index: 150;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  transition: .3s;
+  width: max-content;
+  max-width: 90%;
+  text-align: center;
+  font-size: 13px;
+}
+
+.toast.show {
+  transform: translate(-50%, 0);
+  opacity: 1;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==============================
+   13. RESPONSIVE
+================================= */
+
+@media (max-width: 650px) {
+  .topbar {
+    height: 76px;
+    padding: 0 17px;
   }
 
-  nav.show { display:flex; }
-
-  nav a {
-    padding:13px 25px;
-    font-size:16px;
-    border-bottom:1px solid rgba(255,255,255,.08);
+  .brand {
+    font-size: 25px;
   }
 
-  .hero {
-    min-height:650px;
-    padding:70px 7%;
+  .brand-icon {
+    font-size: 30px;
   }
 
-  .hero p { font-size:17px; }
-  .boton-secundario { margin-left:0; }
-  section { padding:65px 6%; }
-  .titulo { font-size:30px; }
-  .formulario-contenedor { padding:25px 20px; }
+  .menu-button {
+    width: 50px;
+    height: 50px;
+  }
+
+  main {
+    padding: 20px 14px 45px;
+  }
+
+  .home-hero {
+    min-height: 440px;
+    padding: 27px 21px;
+    border-radius: 18px;
+  }
+
+  .home-hero h1 {
+    font-size: 42px;
+  }
+
+  .home-hero p {
+    font-size: 15px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .field.full {
+    grid-column: auto;
+  }
+
+  .form-card {
+    padding: 18px;
+  }
+
+  .request-info {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 18px;
+  }
 }
 
-@media(max-width:420px) {
-  .logo { font-size:25px; }
-  .hero h1 { font-size:42px; }
-  .boton { width:100%; }
-  .chat-flotante { right:12px; bottom:12px; }
-  .chat-ventana {
-    right:-3px;
-    width:calc(100vw - 24px);
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
   }
 }
 </style>
@@ -564,249 +819,302 @@ footer {
 
 <body>
 
-<header>
-  <a href="#inicio" class="logo">☀ SOLAR<span>IX</span></a>
+<!-- ==============================
+     ENCABEZADO
+================================= -->
 
-  <button class="menu-btn" id="menuBtn"
-    type="button" aria-label="Abrir menú"
-    aria-expanded="false">☰</button>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-icon">☀</span>
+    SOLARIX
+  </div>
 
-  <nav id="nav">
-    <a href="#inicio">Inicio</a>
-    <a href="#nosotros">Nosotros</a>
-    <a href="#servicios">Servicios</a>
-    <a href="#instalacion">Instalación</a>
-    <a href="#mantenimiento">Mantenimiento</a>
-    <a href="#productos">Productos</a>
-    <a href="#cotizacion">Cotizaciones</a>
-    <a href="#asistente">Asistente SOLARIX</a>
-    <a href="#soporte">Soporte Beta</a>
-    <a href="#contacto">Contacto</a>
-  </nav>
+  <button
+    class="menu-button"
+    id="menuOpen"
+    aria-label="Abrir menú"
+    aria-expanded="false"
+    aria-controls="sidebar">
+    ☰
+  </button>
 </header>
+
+<!-- ==============================
+     MENÚ LATERAL
+================================= -->
+
+<div class="overlay" id="overlay"></div>
+
+<aside class="sidebar" id="sidebar" aria-label="Navegación principal">
+
+  <div class="sidebar-head">
+    <div class="brand">
+      <span class="brand-icon">☀</span>
+      SOLARIX
+    </div>
+
+    <button class="close-menu" id="menuClose" aria-label="Cerrar menú">×</button>
+  </div>
+
+  <nav class="nav-list">
+
+    <button class="nav-link active" data-page="inicio">
+      <span class="nav-icon">⌂</span>
+      Inicio
+    </button>
+
+    <button class="nav-link" data-page="instalacion">
+      <span class="nav-icon">☀</span>
+      Instalación
+    </button>
+
+    <button class="nav-link" data-page="mantenimiento">
+      <span class="nav-icon">🔧</span>
+      Mantenimiento
+    </button>
+
+    <button class="nav-link" data-page="cotizaciones">
+      <span class="nav-icon">🧾</span>
+      Cotizaciones
+    </button>
+
+    <button class="nav-link" data-page="solicitudes">
+      <span class="nav-icon">📋</span>
+      Solicitudes enviadas
+    </button>
+
+    <button class="nav-link" data-page="personalizar">
+      <span class="nav-icon">🎨</span>
+      Personalizar interfaz
+    </button>
+
+    <button class="nav-link" data-page="soporte">
+      <span class="nav-icon">🎧</span>
+      Soporte
+    </button>
+
+  </nav>
+
+  <div class="sidebar-footer">
+    <strong>SOLARIX</strong>
+    <p>Soluciones inteligentes de energía solar.</p>
+    <br>
+    Proyecto web · Versión 2.0
+  </div>
+
+</aside>
+
+<!-- ==============================
+     CONTENIDO PRINCIPAL
+================================= -->
+
+<main>
 
 <!-- INICIO -->
 
-<section class="hero" id="inicio">
-  <div class="contenedor hero-contenido">
-    <span class="etiqueta">ENERGÍA LIMPIA PARA EL FUTURO</span>
-    <h1>El poder del sol, <span>conectado contigo.</span></h1>
-    <p>
-      En SOLARIX ofrecemos soluciones de energía solar
-      para hogares y negocios, aprovechando la energía
-      del sol para impulsar un futuro más sostenible.
-    </p>
-    <a href="#cotizacion" class="boton">Solicitar cotización</a>
-    <a href="#servicios" class="boton boton-secundario">Conocer servicios</a>
-  </div>
-</section>
+<section class="page active" id="inicio">
 
-<!-- NOSOTROS -->
+  <div class="home-hero">
 
-<section id="nosotros">
-  <div class="contenedor centrado">
-    <span class="etiqueta">CONOCE SOLARIX</span>
-    <h2 class="titulo">Trabajamos por un futuro más sostenible</h2>
-    <p class="descripcion">
-      Somos un proyecto enfocado en brindar soluciones
-      de energía solar mediante servicios de instalación,
-      mantenimiento y asesoría.
-    </p>
+    <div class="home-content">
 
-    <div class="tarjetas">
-      <article class="tarjeta">
-        <div class="icono">🌱</div>
-        <h3>Misión</h3>
-        <p>Ofrecer soluciones solares que ayuden a aprovechar mejor la energía y cuidar el medio ambiente.</p>
-      </article>
-      <article class="tarjeta">
-        <div class="icono">☀️</div>
-        <h3>Visión</h3>
-        <p>Impulsar el uso de energía solar y convertirnos en una opción confiable para nuestros clientes.</p>
-      </article>
-      <article class="tarjeta">
-        <div class="icono">🤝</div>
-        <h3>Valores</h3>
-        <p>Responsabilidad, compromiso, innovación, honestidad y respeto por el medio ambiente.</p>
-      </article>
+      <span class="tag">ENERGÍA LIMPIA · FUTURO SOSTENIBLE</span>
+
+      <h1>
+        El futuro es <span>solar.</span>
+      </h1>
+
+      <p>
+        Transformamos la energía del sol en soluciones eficientes
+        para hogares y negocios. Descubre el potencial de la energía solar.
+      </p>
+
+      <div class="actions">
+        <button class="btn" data-go="instalacion">
+          Conocer servicios →
+        </button>
+
+        <button class="btn secondary" data-go="cotizaciones">
+          Cotizar ahora
+        </button>
+      </div>
+
     </div>
+
   </div>
-</section>
 
-<!-- SERVICIOS -->
+  <p class="home-note">
+    SOLARIX · Energía inteligente para un futuro sostenible.
+  </p>
 
-<section id="servicios" class="alterno">
-  <div class="contenedor centrado">
-    <span class="etiqueta">LO QUE OFRECEMOS</span>
-    <h2 class="titulo">Nuestros servicios</h2>
-    <p class="descripcion">Conoce las soluciones que SOLARIX tiene para aprovechar la energía solar.</p>
-
-    <div class="tarjetas">
-      <article class="tarjeta">
-        <div class="icono">📐</div>
-        <h3>Diseño e ingeniería</h3>
-        <p>Planeación de sistemas solares de acuerdo con las necesidades de cada proyecto.</p>
-      </article>
-      <article class="tarjeta">
-        <div class="icono">🔆</div>
-        <h3>Sistemas fotovoltaicos</h3>
-        <p>Soluciones para aprovechar la energía solar en viviendas y negocios.</p>
-      </article>
-      <article class="tarjeta">
-        <div class="icono">📊</div>
-        <h3>Monitoreo y diagnóstico</h3>
-        <p>Seguimiento del rendimiento y revisión del funcionamiento de los sistemas.</p>
-      </article>
-    </div>
-  </div>
 </section>
 
 <!-- INSTALACIÓN -->
 
-<section id="instalacion">
-  <div class="contenedor centrado">
-    <span class="etiqueta">INSTALACIONES SOLARES</span>
-    <h2 class="titulo">Instalación de paneles solares</h2>
-    <p class="descripcion">Conoce nuestras opciones de instalación para diferentes tipos de propiedades.</p>
+<section class="page" id="instalacion">
 
-    <div class="tarjetas">
-      <article class="tarjeta">
-        <img class="imagen-seccion" src="https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=900&q=85" alt="Paneles solares en vivienda" loading="lazy">
-        <h3>Residencial</h3>
-        <p>Soluciones solares para casas y viviendas.</p>
-      </article>
-      <article class="tarjeta">
-        <img class="imagen-seccion" src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=900&q=85" alt="Instalación solar en edificio" loading="lazy">
-        <h3>Comercial</h3>
-        <p>Opciones para negocios, oficinas y establecimientos.</p>
-      </article>
-      <article class="tarjeta">
-        <img class="imagen-seccion" src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=900&q=85" alt="Sistema de paneles solares" loading="lazy">
-        <h3>Asesoría</h3>
-        <p>Orientación sobre equipos, capacidad y necesidades de instalación.</p>
-      </article>
-    </div>
-
-    <form class="formulario-contenedor solicitud-form" data-servicio="Instalación">
-      <h3>Solicitar instalación</h3>
-
-      <label for="nombre-instalacion">Nombre completo</label>
-      <input id="nombre-instalacion" name="nombre" type="text" placeholder="Escribe tu nombre" pattern="[A-Za-zÁÉÍÓÚáéíóúÑñÜü ]{2,60}" minlength="2" maxlength="60" required>
-
-      <label for="telefono-instalacion">Teléfono de contacto</label>
-      <input id="telefono-instalacion" name="telefono" type="tel" placeholder="10 dígitos" inputmode="numeric" pattern="[0-9]{10}" minlength="10" maxlength="10" required>
-
-      <label for="tipo-instalacion">Tipo de instalación</label>
-      <select id="tipo-instalacion" name="tipo" required>
-        <option value="">Selecciona una opción</option>
-        <option>Residencial</option>
-        <option>Comercial</option>
-        <option>Otra</option>
-      </select>
-
-      <label for="mensaje-instalacion">Información adicional</label>
-      <textarea id="mensaje-instalacion" name="mensaje" placeholder="Cuéntanos qué necesitas..."></textarea>
-
-      <button class="boton" type="submit">Enviar solicitud de instalación</button>
-      <p class="aviso">Revisa tus datos antes de enviar.</p>
-    </form>
+  <div class="page-header">
+    <span class="tag">SERVICIOS SOLARIX</span>
+    <h1>Instalación de sistemas solares</h1>
+    <p>
+      Conoce los componentes principales de un sistema de energía solar.
+    </p>
   </div>
+
+  <div class="grid">
+
+    <article class="card">
+      <img class="feature-image"
+        src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=800&q=85"
+        alt="Paneles solares">
+      <h3>Paneles solares</h3>
+      <p>
+        Los módulos fotovoltaicos convierten la luz solar
+        en energía eléctrica.
+      </p>
+    </article>
+
+    <article class="card">
+      <img class="feature-image"
+        src="https://images.unsplash.com/photo-1592833159155-c62df1b65634?auto=format&fit=crop&w=800&q=85"
+        alt="Sistema eléctrico">
+      <h3>Inversores</h3>
+      <p>
+        Transforman la electricidad generada para permitir
+        su utilización en una instalación compatible.
+      </p>
+    </article>
+
+    <article class="card">
+      <img class="feature-image"
+        src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=800&q=85"
+        alt="Instalación energética">
+      <h3>Diseño del sistema</h3>
+      <p>
+        La capacidad del sistema se determina considerando
+        el consumo y las características del inmueble.
+      </p>
+    </article>
+
+  </div>
+
+  <div class="info-banner">
+    <h3>¿Necesitas una instalación?</h3>
+    <p>
+      Registra los datos de tu proyecto para solicitar una cotización.
+    </p>
+    <br>
+    <button class="btn" data-go="cotizaciones">
+      Solicitar cotización
+    </button>
+  </div>
+
 </section>
 
 <!-- MANTENIMIENTO -->
 
-<section id="mantenimiento" class="alterno">
-  <div class="contenedor centrado">
-    <span class="etiqueta">CUIDAMOS TU INVERSIÓN</span>
-    <h2 class="titulo">Mantenimiento solar</h2>
-    <p class="descripcion">El mantenimiento ayuda a conservar los paneles solares y sus componentes en buenas condiciones.</p>
+<section class="page" id="mantenimiento">
 
-    <div class="tarjetas">
-      <article class="tarjeta">
-        <img class="imagen-seccion" src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=85" alt="Paneles solares" loading="lazy">
-        <h3>Revisión general</h3>
-        <p>Inspección de los componentes del sistema solar.</p>
-      </article>
-      <article class="tarjeta">
-        <img class="imagen-seccion" src="https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=900&q=85" alt="Paneles solares en techo" loading="lazy">
-        <h3>Limpieza</h3>
-        <p>Cuidado y limpieza de los paneles solares.</p>
-      </article>
-      <article class="tarjeta">
-        <img class="imagen-seccion" src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=900&q=85" alt="Sistema de energía solar" loading="lazy">
-        <h3>Diagnóstico</h3>
-        <p>Identificación de posibles fallas o problemas de funcionamiento.</p>
-      </article>
-    </div>
-
-    <form class="formulario-contenedor solicitud-form" data-servicio="Mantenimiento">
-      <h3>Solicitar mantenimiento</h3>
-
-      <label for="nombre-mantenimiento">Nombre completo</label>
-      <input id="nombre-mantenimiento" name="nombre" type="text" placeholder="Escribe tu nombre" pattern="[A-Za-zÁÉÍÓÚáéíóúÑñÜü ]{2,60}" minlength="2" maxlength="60" required>
-
-      <label for="telefono-mantenimiento">Teléfono de contacto</label>
-      <input id="telefono-mantenimiento" name="telefono" type="tel" placeholder="10 dígitos" inputmode="numeric" pattern="[0-9]{10}" minlength="10" maxlength="10" required>
-
-      <label for="tipo-mantenimiento">Tipo de mantenimiento</label>
-      <select id="tipo-mantenimiento" name="tipo" required>
-        <option value="">Selecciona una opción</option>
-        <option>Limpieza</option>
-        <option>Revisión general</option>
-        <option>Diagnóstico</option>
-      </select>
-
-      <label for="mensaje-mantenimiento">Información adicional</label>
-      <textarea id="mensaje-mantenimiento" name="mensaje" placeholder="Describe qué necesitas..."></textarea>
-
-      <button class="boton" type="submit">Enviar solicitud de mantenimiento</button>
-      <p class="aviso">Revisa tus datos antes de enviar.</p>
-    </form>
+  <div class="page-header">
+    <span class="tag">CUIDADO Y PREVENCIÓN</span>
+    <h1>Mantenimiento de sistemas solares</h1>
+    <p>
+      El mantenimiento ayuda a conservar el funcionamiento
+      de un sistema solar.
+    </p>
   </div>
+
+  <div class="grid">
+
+    <article class="card">
+      <img class="feature-image"
+        src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=800&q=85"
+        alt="Mantenimiento de equipos">
+      <h3>Limpieza de paneles</h3>
+      <p>
+        La limpieza adecuada ayuda a evitar la acumulación
+        de polvo y suciedad.
+      </p>
+    </article>
+
+    <article class="card">
+      <div class="card-icon">🔍</div>
+      <h3>Inspección visual</h3>
+      <p>
+        Se revisa el estado general de los componentes,
+        soportes y conexiones por personal capacitado.
+      </p>
+    </article>
+
+    <article class="card">
+      <div class="card-icon">⚡</div>
+      <h3>Revisión eléctrica</h3>
+      <p>
+        Se verifica el funcionamiento de los componentes
+        mediante procedimientos seguros.
+      </p>
+    </article>
+
+  </div>
+
+  <div class="info-banner">
+    <h3>Solicita mantenimiento</h3>
+    <p>
+      Registra una solicitud para compartir qué tipo de mantenimiento necesitas.
+    </p>
+    <br>
+    <button class="btn" data-go="cotizaciones">
+      Solicitar mantenimiento
+    </button>
+  </div>
+
 </section>
 
-<!-- PRODUCTOS -->
+<!-- COTIZACIONES -->
 
-<section id="productos">
-  <div class="contenedor centrado">
-    <span class="etiqueta">TECNOLOGÍA SOLAR</span>
-    <h2 class="titulo">Nuestros productos</h2>
-    <p class="descripcion">Conoce algunos de los componentes utilizados en los sistemas de energía solar.</p>
+<section class="page" id="cotizaciones">
 
-    <div class="tarjetas">
-      <article class="tarjeta">
-        <img class="producto-imagen" src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=85" alt="Paneles solares fotovoltaicos" loading="lazy">
-        <h3>Paneles solares</h3>
-        <p>Captan la energía del sol y la convierten en electricidad.</p>
-      </article>
-      <article class="tarjeta">
-        <img class="producto-imagen" src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=900&q=85" alt="Equipo eléctrico" loading="lazy">
-        <h3>Inversores</h3>
-        <p>Transforman la energía eléctrica para su aprovechamiento.</p>
-      </article>
-      <article class="tarjeta">
-        <img class="producto-imagen" src="https://images.unsplash.com/photo-1497436072909-60f36a5d9a8b?auto=format&fit=crop&w=900&q=85" alt="Tecnología de energía renovable" loading="lazy">
-        <h3>Sistemas de energía</h3>
-        <p>Componentes que permiten integrar soluciones de energía solar.</p>
-      </article>
-    </div>
+  <div class="page-header">
+    <span class="tag">SOLICITUD EN LÍNEA</span>
+    <h1>Solicitar cotización</h1>
+    <p>
+      Completa los datos para registrar tu solicitud.
+    </p>
   </div>
-</section>
 
-<!-- COTIZACIÓN -->
+  <div class="notice warning">
+    <strong>Importante:</strong>
+    Esta versión guarda las solicitudes en el navegador.
+    No genera precios definitivos ni confirma una instalación.
+  </div>
 
-<section id="cotizacion">
-  <div class="contenedor centrado">
-    <span class="etiqueta">EMPECEMOS TU PROYECTO</span>
-    <h2 class="titulo">Solicita una cotización</h2>
-    <p class="descripcion">Completa los siguientes datos para indicarnos qué servicio necesitas.</p>
+  <form class="form-card" id="quoteForm">
 
-    <form id="formulario" class="formulario-contenedor">
-      <label for="nombre">Nombre completo</label>
-      <input type="text" id="nombre" name="nombre" placeholder="Escribe tu nombre" pattern="[A-Za-zÁÉÍÓÚáéíóúÑñÜü ]{2,60}" minlength="2" maxlength="60" required>
+    <div class="form-grid">
 
-      <label for="telefono">Teléfono de contacto</label>
-      <input type="tel" id="telefono" name="telefono" placeholder="10 dígitos" inputmode="numeric" pattern="[0-9]{10}" minlength="10" maxlength="10" required>
+      <div class="field">
+        <label for="nombre">Nombre completo *</label>
+        <input
+          id="nombre"
+          name="nombre"
+          type="text"
+          maxlength="80"
+          autocomplete="name"
+          required
+          placeholder="Tu nombre">
+      </div>
 
-      <label for="propiedad">Tipo de propiedad</label>
-      <select id="propiedad" name="propiedad" 
+      <div class="field">
+        <label for="telefono">Teléfono *</label>
+        <input
+          id="telefono"
+          name="telefono"
+          type="tel"
+          maxlength="20"
+          autocomplete="tel"
+          required
+          placeholder="Número de contacto">
+      </div>
+
+      <div class="field">
+        <label for
