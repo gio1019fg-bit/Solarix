@@ -414,31 +414,7 @@ input:valid:not(:placeholder-shown) {
   color:var(--gris);
 }
 
-/* CONTACTO */
-
-#contacto {
-  background:linear-gradient(120deg,#103d2b,#071e19);
-  text-align:center;
-  color:white;
-}
-
-#contacto .titulo {
-  color:white;
-}
-
-#contacto p {
-  color:#d4e5dc;
-}
-
-.contacto-correo {
-  color:var(--verde-claro)!important;
-  font-size:22px;
-  font-weight:bold;
-  margin-top:20px;
-  overflow-wrap:anywhere;
-}
-
-/* PIE */
+/* PIE DE PÁGINA */
 
 footer {
   background:#04130f;
@@ -451,6 +427,7 @@ footer {
 /* RESPONSIVE */
 
 @media(max-width:850px) {
+
   header {
     padding:15px 6%;
   }
@@ -510,6 +487,7 @@ footer {
 }
 
 @media(max-width:420px) {
+
   .logo {
     font-size:25px;
   }
@@ -522,6 +500,7 @@ footer {
     width:100%;
   }
 }
+
 </style>
 </head>
 
@@ -530,7 +509,10 @@ footer {
 <!-- ENCABEZADO -->
 
 <header>
-  <a href="#inicio" class="logo">☀ SOLAR<span>IX</span></a>
+
+  <a href="#inicio" class="logo">
+    ☀ SOLAR<span>IX</span>
+  </a>
 
   <button class="menu-btn" id="menuBtn"
     aria-label="Abrir menú" aria-expanded="false">
@@ -546,16 +528,19 @@ footer {
     <a href="#productos">Productos</a>
     <a href="#cotizacion">Cotizaciones</a>
     <a href="#soporte">Soporte Beta</a>
-    <a href="#contacto">Contacto</a>
   </nav>
+
 </header>
 
 <!-- INICIO -->
 
 <section class="hero" id="inicio">
+
   <div class="contenedor hero-contenido">
 
-    <span class="etiqueta">ENERGÍA LIMPIA PARA EL FUTURO</span>
+    <span class="etiqueta">
+      ENERGÍA LIMPIA PARA EL FUTURO
+    </span>
 
     <h1>
       El poder del sol,
@@ -577,11 +562,13 @@ footer {
     </a>
 
   </div>
+
 </section>
 
 <!-- NOSOTROS -->
 
 <section id="nosotros">
+
   <div class="contenedor centrado">
 
     <span class="etiqueta">CONOCE SOLARIX</span>
@@ -626,15 +613,19 @@ footer {
       </article>
 
     </div>
+
   </div>
+
 </section>
 
 <!-- SERVICIOS -->
 
 <section id="servicios" class="alterno">
+
   <div class="contenedor centrado">
 
     <span class="etiqueta">LO QUE OFRECEMOS</span>
+
     <h2 class="titulo">Nuestros servicios</h2>
 
     <p class="descripcion">
@@ -672,16 +663,22 @@ footer {
       </article>
 
     </div>
+
   </div>
+
 </section>
 
 <!-- INSTALACIÓN -->
 
 <section id="instalacion">
+
   <div class="contenedor centrado">
 
     <span class="etiqueta">INSTALACIONES SOLARES</span>
-    <h2 class="titulo">Instalación de paneles solares</h2>
+
+    <h2 class="titulo">
+      Instalación de paneles solares
+    </h2>
 
     <p class="descripcion">
       Conoce nuestras opciones de instalación
@@ -691,24 +688,31 @@ footer {
     <div class="tarjetas">
 
       <article class="tarjeta">
+
         <img class="imagen-seccion"
           src="https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=900&q=85"
           alt="Paneles solares instalados en una vivienda">
 
         <h3>Residencial</h3>
         <p>Soluciones solares para casas y viviendas.</p>
+
       </article>
 
       <article class="tarjeta">
+
         <img class="imagen-seccion"
           src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=900&q=85"
           alt="Instalación solar en edificio">
 
         <h3>Comercial</h3>
-        <p>Opciones para negocios, oficinas y establecimientos.</p>
+        <p>
+          Opciones para negocios, oficinas y establecimientos.
+        </p>
+
       </article>
 
       <article class="tarjeta">
+
         <img class="imagen-seccion"
           src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=900&q=85"
           alt="Sistema de paneles solares">
@@ -718,6 +722,7 @@ footer {
           Orientación sobre equipos, capacidad y
           necesidades de instalación.
         </p>
+
       </article>
 
     </div>
@@ -725,18 +730,23 @@ footer {
     <a href="#cotizacion"
        class="boton seleccionar-servicio"
        data-servicio="Instalación">
+
       Solicitar instalación
+
     </a>
 
   </div>
+
 </section>
 
 <!-- MANTENIMIENTO -->
 
 <section id="mantenimiento" class="alterno">
+
   <div class="contenedor centrado">
 
     <span class="etiqueta">CUIDAMOS TU INVERSIÓN</span>
+
     <h2 class="titulo">Mantenimiento solar</h2>
 
     <p class="descripcion">
@@ -747,24 +757,33 @@ footer {
     <div class="tarjetas">
 
       <article class="tarjeta">
+
         <img class="imagen-seccion"
           src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=85"
           alt="Paneles solares para inspección">
 
         <h3>Revisión general</h3>
-        <p>Inspección de los componentes del sistema solar.</p>
+        <p>
+          Inspección de los componentes del sistema solar.
+        </p>
+
       </article>
 
       <article class="tarjeta">
+
         <img class="imagen-seccion"
           src="https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=900&q=85"
           alt="Paneles solares en techo">
 
         <h3>Limpieza</h3>
-        <p>Cuidado y limpieza de los paneles solares.</p>
+        <p>
+          Cuidado y limpieza de los paneles solares.
+        </p>
+
       </article>
 
       <article class="tarjeta">
+
         <img class="imagen-seccion"
           src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=900&q=85"
           alt="Sistema de energía solar">
@@ -774,6 +793,7 @@ footer {
           Identificación de posibles fallas o problemas
           de funcionamiento.
         </p>
+
       </article>
 
     </div>
@@ -781,18 +801,23 @@ footer {
     <a href="#cotizacion"
        class="boton seleccionar-servicio"
        data-servicio="Mantenimiento">
+
       Solicitar mantenimiento
+
     </a>
 
   </div>
+
 </section>
 
 <!-- PRODUCTOS -->
 
 <section id="productos">
+
   <div class="contenedor centrado">
 
     <span class="etiqueta">TECNOLOGÍA SOLAR</span>
+
     <h2 class="titulo">Nuestros productos</h2>
 
     <p class="descripcion">
@@ -803,53 +828,67 @@ footer {
     <div class="tarjetas">
 
       <article class="tarjeta">
+
         <img class="producto-imagen"
           src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=85"
           alt="Paneles solares fotovoltaicos">
 
         <h3>Paneles solares</h3>
+
         <p>
           Captan la energía del sol y la convierten
           en electricidad.
         </p>
+
       </article>
 
       <article class="tarjeta">
+
         <img class="producto-imagen"
           src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=900&q=85"
           alt="Equipo eléctrico">
 
         <h3>Inversores</h3>
+
         <p>
           Transforman la energía eléctrica para
           su aprovechamiento.
         </p>
+
       </article>
 
       <article class="tarjeta">
+
         <img class="producto-imagen"
           src="https://images.unsplash.com/photo-1497436072909-60f36a5d9a8b?auto=format&fit=crop&w=900&q=85"
           alt="Tecnología de energía renovable">
 
         <h3>Sistemas de energía</h3>
+
         <p>
           Componentes que permiten integrar
           soluciones de energía solar.
         </p>
+
       </article>
 
     </div>
+
   </div>
+
 </section>
 
-<!-- FORMULARIO ÚNICO DE COTIZACIÓN -->
+<!-- FORMULARIO ÚNICO -->
 
 <section id="cotizacion">
+
   <div class="contenedor centrado">
 
     <span class="etiqueta">EMPECEMOS TU PROYECTO</span>
 
-    <h2 class="titulo">Solicita tu servicio o cotización</h2>
+    <h2 class="titulo">
+      Solicita tu servicio o cotización
+    </h2>
 
     <p class="descripcion">
       Completa los siguientes datos para indicarnos
@@ -857,7 +896,7 @@ footer {
       para instalación, mantenimiento y asesoría.
     </p>
 
-    <!-- AVISO DE ENVÍO -->
+    <!-- NOTIFICACIÓN -->
 
     <div id="notificacion"
          class="notificacion"
@@ -867,12 +906,12 @@ footer {
       <strong>✓ Cotización enviada</strong>
 
       <span>
-        Tu solicitud fue preparada correctamente.
+        Tu solicitud está preparada correctamente.
       </span>
 
     </div>
 
-    <!-- FORMULARIO GENERAL -->
+    <!-- FORMULARIO -->
 
     <form id="formulario" class="formulario-contenedor">
 
@@ -945,12 +984,15 @@ footer {
       </p>
 
     </form>
+
   </div>
+
 </section>
 
 <!-- SOPORTE BETA -->
 
 <section id="soporte">
+
   <div class="contenedor centrado">
 
     <span class="etiqueta">ATENCIÓN AL USUARIO</span>
@@ -973,35 +1015,19 @@ footer {
       </p>
 
     </div>
-  </div>
-</section>
-
-<!-- CONTACTO -->
-
-<section id="contacto">
-  <div class="contenedor centrado">
-
-    <span class="etiqueta">COMUNICACIÓN</span>
-
-    <h2 class="titulo">Contacto SOLARIX</h2>
-
-    <p>
-      ¿Tienes dudas o quieres conocer más sobre
-      nuestros servicios de energía solar?
-    </p>
-
-    <p class="contacto-correo">
-      gf301621@gmail.com
-    </p>
 
   </div>
+
 </section>
 
 <!-- PIE DE PÁGINA -->
 
 <footer>
+
   <p>© 2026 SOLARIX | Energía Solar</p>
+
   <p>El poder del sol, conectado contigo.</p>
+
 </footer>
 
 <!-- JAVASCRIPT -->
@@ -1033,4 +1059,35 @@ document.querySelectorAll("#nav a").forEach(function(enlace) {
 
     nav.classList.remove("show");
 
-    menuBtn.setAttribute("aria-expanded",
+    menuBtn.setAttribute("aria-expanded", "false");
+
+    menuBtn.textContent = "☰";
+
+  });
+
+});
+
+/* BOTONES DE INSTALACIÓN Y MANTENIMIENTO */
+
+const selectorServicio = document.getElementById("servicio");
+
+document.querySelectorAll(".seleccionar-servicio").forEach(function(boton) {
+
+  boton.addEventListener("click", function() {
+
+    selectorServicio.value = boton.dataset.servicio;
+
+  });
+
+});
+
+/* VALIDACIÓN Y ENVÍO */
+
+const formulario = document.getElementById("formulario");
+const notificacion = document.getElementById("notificacion");
+
+formulario.addEventListener("submit", function(e) {
+
+  e.preventDefault();
+
+  if (!formular
