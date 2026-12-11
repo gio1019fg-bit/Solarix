@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="SOLARIX: instalación, mantenimiento y soluciones de energía solar.">
+<meta name="theme-color" content="#103126">
 <title>SOLARIX | Energía Solar</title>
 
 <style>
@@ -30,6 +31,10 @@ body {
   background:var(--fondo);
   color:var(--verde-oscuro);
   line-height:1.7;
+}
+
+button,input,select,textarea {
+  font:inherit;
 }
 
 section {
@@ -98,7 +103,7 @@ header {
 nav {
   display:flex;
   align-items:center;
-  gap:18px;
+  gap:15px;
 }
 
 nav a {
@@ -131,7 +136,7 @@ nav a:hover { color:var(--verde-claro); }
 
 .boton:hover {
   background:var(--verde-oscuro);
-  transform:translateY(-3px);
+  transform:translateY(-2px);
 }
 
 .boton-secundario {
@@ -218,13 +223,13 @@ nav a:hover { color:var(--verde-claro); }
   margin-bottom:12px;
 }
 
-.imagen-seccion,
-.producto-imagen {
+.imagen-seccion,.producto-imagen {
   width:100%;
   object-fit:cover;
   border-radius:13px;
   margin-bottom:15px;
   display:block;
+  background:#e2f1e7;
 }
 
 .imagen-seccion { height:230px; }
@@ -268,7 +273,6 @@ input,select,textarea {
   border-radius:10px;
   font-size:16px;
   color:var(--verde-oscuro);
-  font-family:inherit;
   outline:none;
 }
 
@@ -297,7 +301,7 @@ textarea {
 input:invalid:not(:placeholder-shown) { border-color:#dc6565; }
 input:valid:not(:placeholder-shown) { border-color:var(--verde); }
 
-/* SOPORTE BETA */
+/* SOPORTE */
 
 .soporte-caja {
   max-width:800px;
@@ -355,7 +359,7 @@ footer {
   font-size:14px;
 }
 
-/* ASISTENTE SOLARIX */
+/* CHAT */
 
 .chat-flotante {
   position:fixed;
@@ -430,12 +434,13 @@ footer {
 }
 
 .mensaje {
-  max-width:88%;
+  max-width:90%;
   padding:11px 13px;
   border-radius:13px;
   font-size:14px;
   line-height:1.45;
   overflow-wrap:anywhere;
+  white-space:pre-wrap;
 }
 
 .mensaje.bot {
@@ -505,8 +510,6 @@ footer {
   background:white;
 }
 
-/* RESPONSIVE */
-
 @media(max-width:850px) {
   header { padding:15px 6%; }
 
@@ -551,7 +554,10 @@ footer {
   .hero h1 { font-size:42px; }
   .boton { width:100%; }
   .chat-flotante { right:12px; bottom:12px; }
-  .chat-ventana { right:-3px; width:calc(100vw - 24px); }
+  .chat-ventana {
+    right:-3px;
+    width:calc(100vw - 24px);
+  }
 }
 </style>
 </head>
@@ -562,7 +568,8 @@ footer {
   <a href="#inicio" class="logo">☀ SOLAR<span>IX</span></a>
 
   <button class="menu-btn" id="menuBtn"
-    aria-label="Abrir menú" aria-expanded="false">☰</button>
+    type="button" aria-label="Abrir menú"
+    aria-expanded="false">☰</button>
 
   <nav id="nav">
     <a href="#inicio">Inicio</a>
@@ -664,17 +671,17 @@ footer {
 
     <div class="tarjetas">
       <article class="tarjeta">
-        <img class="imagen-seccion" src="https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=900&q=85" alt="Paneles solares en vivienda">
+        <img class="imagen-seccion" src="https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=900&q=85" alt="Paneles solares en vivienda" loading="lazy">
         <h3>Residencial</h3>
         <p>Soluciones solares para casas y viviendas.</p>
       </article>
       <article class="tarjeta">
-        <img class="imagen-seccion" src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=900&q=85" alt="Instalación solar en edificio">
+        <img class="imagen-seccion" src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=900&q=85" alt="Instalación solar en edificio" loading="lazy">
         <h3>Comercial</h3>
         <p>Opciones para negocios, oficinas y establecimientos.</p>
       </article>
       <article class="tarjeta">
-        <img class="imagen-seccion" src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=900&q=85" alt="Sistema de paneles solares">
+        <img class="imagen-seccion" src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=900&q=85" alt="Sistema de paneles solares" loading="lazy">
         <h3>Asesoría</h3>
         <p>Orientación sobre equipos, capacidad y necesidades de instalación.</p>
       </article>
@@ -682,6 +689,7 @@ footer {
 
     <form class="formulario-contenedor solicitud-form" data-servicio="Instalación">
       <h3>Solicitar instalación</h3>
+
       <label for="nombre-instalacion">Nombre completo</label>
       <input id="nombre-instalacion" name="nombre" type="text" placeholder="Escribe tu nombre" pattern="[A-Za-zÁÉÍÓÚáéíóúÑñÜü ]{2,60}" minlength="2" maxlength="60" required>
 
@@ -715,17 +723,17 @@ footer {
 
     <div class="tarjetas">
       <article class="tarjeta">
-        <img class="imagen-seccion" src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=85" alt="Paneles solares">
+        <img class="imagen-seccion" src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=85" alt="Paneles solares" loading="lazy">
         <h3>Revisión general</h3>
         <p>Inspección de los componentes del sistema solar.</p>
       </article>
       <article class="tarjeta">
-        <img class="imagen-seccion" src="https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=900&q=85" alt="Paneles solares en techo">
+        <img class="imagen-seccion" src="https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=900&q=85" alt="Paneles solares en techo" loading="lazy">
         <h3>Limpieza</h3>
         <p>Cuidado y limpieza de los paneles solares.</p>
       </article>
       <article class="tarjeta">
-        <img class="imagen-seccion" src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=900&q=85" alt="Sistema de energía solar">
+        <img class="imagen-seccion" src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=900&q=85" alt="Sistema de energía solar" loading="lazy">
         <h3>Diagnóstico</h3>
         <p>Identificación de posibles fallas o problemas de funcionamiento.</p>
       </article>
@@ -733,6 +741,7 @@ footer {
 
     <form class="formulario-contenedor solicitud-form" data-servicio="Mantenimiento">
       <h3>Solicitar mantenimiento</h3>
+
       <label for="nombre-mantenimiento">Nombre completo</label>
       <input id="nombre-mantenimiento" name="nombre" type="text" placeholder="Escribe tu nombre" pattern="[A-Za-zÁÉÍÓÚáéíóúÑñÜü ]{2,60}" minlength="2" maxlength="60" required>
 
@@ -766,17 +775,17 @@ footer {
 
     <div class="tarjetas">
       <article class="tarjeta">
-        <img class="producto-imagen" src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=85" alt="Paneles solares fotovoltaicos">
+        <img class="producto-imagen" src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=85" alt="Paneles solares fotovoltaicos" loading="lazy">
         <h3>Paneles solares</h3>
         <p>Captan la energía del sol y la convierten en electricidad.</p>
       </article>
       <article class="tarjeta">
-        <img class="producto-imagen" src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=900&q=85" alt="Equipo eléctrico">
+        <img class="producto-imagen" src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=900&q=85" alt="Equipo eléctrico" loading="lazy">
         <h3>Inversores</h3>
         <p>Transforman la energía eléctrica para su aprovechamiento.</p>
       </article>
       <article class="tarjeta">
-        <img class="producto-imagen" src="https://images.unsplash.com/photo-1497436072909-60f36a5d9a8b?auto=format&fit=crop&w=900&q=85" alt="Tecnología de energía renovable">
+        <img class="producto-imagen" src="https://images.unsplash.com/photo-1497436072909-60f36a5d9a8b?auto=format&fit=crop&w=900&q=85" alt="Tecnología de energía renovable" loading="lazy">
         <h3>Sistemas de energía</h3>
         <p>Componentes que permiten integrar soluciones de energía solar.</p>
       </article>
@@ -794,14 +803,10 @@ footer {
 
     <form id="formulario" class="formulario-contenedor">
       <label for="nombre">Nombre completo</label>
-      <input type="text" id="nombre" name="nombre" placeholder="Escribe tu nombre" pattern="[A-Za-zÁÉÍÓÚáéíóúÑñÜü ]{2,60}" minlength="2" maxlength="60" title="Escribe solamente letras y espacios" required>
+      <input type="text" id="nombre" name="nombre" placeholder="Escribe tu nombre" pattern="[A-Za-zÁÉÍÓÚáéíóúÑñÜü ]{2,60}" minlength="2" maxlength="60" required>
 
       <label for="telefono">Teléfono de contacto</label>
-      <input type="tel" id="telefono" name="telefono" placeholder="10 dígitos" inputmode="numeric" pattern="[0-9]{10}" minlength="10" maxlength="10" title="El teléfono debe contener exactamente 10 números" required>
+      <input type="tel" id="telefono" name="telefono" placeholder="10 dígitos" inputmode="numeric" pattern="[0-9]{10}" minlength="10" maxlength="10" required>
 
       <label for="propiedad">Tipo de propiedad</label>
-      <select id="propiedad" name="propiedad" required>
-        <option value="">Selecciona una opción</option>
-        <option>Casa</option>
-        <option>Negocio</option>
-        <option
+      <select id="propiedad" name="propiedad" 
